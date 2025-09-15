@@ -1,0 +1,146 @@
+/nome: Andrei G. de Lima Macedo
+//nome: Matheus Felipe dos Santos
+import java.util.Scanner;
+import java.util.ArrayList;
+
+public class AtiCaixaEletronico {
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<Double> historico_deposito = new ArrayList<>();
+        ArrayList<Double> historico_saques = new ArrayList<>();
+
+        int opc=0;
+        double saldo = 0;
+        double deposito = 0;
+        double saque = 0;
+        String senha_correta = ("1234");
+        int cont = 3;
+        int cont_de_saque = 0;
+        int cont_de_deposito = 0;
+
+        while (cont > 0){
+            System.out.println("Digite sua senha: ");
+            String senha = scanner.nextLine();
+
+            if (senha.equals(senha_correta)){
+                System.out.println("ACESSO PERMITIDO: SENHA CORRETA.\n");
+                break;
+            }
+
+            else{
+                cont--;
+                System.out.println("SENHA INCORRETA! TENTATIVAS RESTANTES " + cont + "\n");
+            }
+
+            if (cont == 0){
+                System.out.println("LIMITE DE TENTATIVAS ATINGIDO! CONTA BLOQUEADA!\n");
+                scanner.close();
+                return;
+            }
+        }
+
+        while (true){
+            System.out.println("Para consultar o saldo digite 1");
+            System.out.println("Para depositar o valor digite: 2 ");
+            System.out.println("Para sacar o valor digite: 3 ");
+            System.out.println("Para verificar o historico digite: 4");
+            System.out.println("Para sair digite: 5 ");
+            opc = scanner.nextInt();
+
+             if (opc == 1){
+                exibir_saldo(saldo);
+            }
+           
+            else if (opc == 2){
+                System.out.println("Digite o valor do deposito: ");
+                deposito = scanner.nextDouble();
+
+                if (deposito <= 0){
+                    System.out.println("Esse valor é inválido! ");
+                }
+
+                else{
+                    saldo = depositar(saldo, deposito);
+                    System.out.println(" === DEPOSITO BEM-SUCEDIDO === \n");
+                    historico_deposito.add(deposito);
+                    cont_de_deposito++;
+                }
+            }
+
+            else if (opc == 3){
+                System.out.println("Digite o valor do saque: ");
+                saque = scanner.nextDouble();
+
+                if (saque <= 0){
+                    System.out.println("Esse valor é inválido! ");
+                }
+
+                else if (saldo < saque){
+                    System.out.println("Saldo insuficiente! ");
+                }
+
+                else if (saque > 5000){
+                    System.out.println("Saques acima de 5000 reais não são permitidos. ");
+                }
+
+                else{
+                    saldo = saque(saldo, saque);
+                    System.out.println(" === SAQUE BEM-SUCEDIDO! === \n");
+                    historico_saques.add(saque);
+                    cont_de_saque++;
+                }
+            }
+
+            else if (opc == 4){
+                System.out.println(" === HISTÓRICO DE DEPOSITOS BEM-SUCEDIDOS === \n");
+
+                if(cont_de_deposito == 0){
+                    System.out.println("Não há nada para mostrar aqui por enquanto.\n");
+                }
+                else{
+                    for (double depositos : historico_deposito){
+                        System.out.println("+ R$ " + depositos);
+                    }
+                }
+
+                System.out.println(" === HISTÓRICO DE SAQUES BEM-SUCEDIDOS === \n");
+
+                if (cont_de_saque == 0) {
+                    System.out.println("Não há nada para mostrar aqui por enquanto.\n");
+                }
+
+                else{
+                    for (double saques : historico_saques){
+                        System.out.println("- R$ " + saques);
+                    }
+                }
+            }
+
+            else if (opc == 5){
+
+               
+                System.out.println(" === OBRIGADO POR UTILIZAR O CAIXA ELETRÔNICO === ");
+                break;
+            }
+
+            else{
+                System.out.println("opção inválida!");
+            }
+        }
+       
+        scanner.close();
+    }
+
+    public static void exibir_saldo(double a){
+        System.out.println("Saldo total: R$ " + a);
+    }
+
+    public static double depositar (double s, double d){
+        return s + d;
+    }
+     
+    public static double saque (double s, double sq){
+        return s - sq;
+    }
+}
